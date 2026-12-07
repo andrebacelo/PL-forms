@@ -8,19 +8,112 @@
 </head>
 <body>
 
-<header>Using CSS to style an HTML Form</header>
+<header>
+    <h1>Using CSS to style an HTML Form</h1>
+</header>
+
+<main>
 <article>
-<div>
-  <form id="myform" action="">
-    <!-- TODO TODO TODO -->
+  <form id="myform" action="" method="post">
 
-    <!-- List of Countries -->
-    <select id="loc" name="country1">
-    </select>
+    <fieldset>
+      <legend>Personal Information</legend>
 
+      <!--title-->
+      <label for="title">Title</label>
+      <select id="title" name="title">
+        <option value="">--</option>
+        <option value="mr">Mr.</option>
+        <option value="mrs">Mrs.</option>
+        <option value="ms">Ms.</option>
+        <option value="dr">Dr.</option>
+      </select>
+
+      <!--first name-->
+      <label for="firstname">First Name *</label>
+      <input type="text" id="firstname" name="firstname" placeholder="Your first name here" required>
+
+      <!--last name-->
+      <label for="lastname">Last Name *</label>
+      <input type="text" id="lastname" name="lastname" placeholder="Your last name here" required>
+
+      <!--email-->
+      <label for="email">Email *</label>
+      <input type="email" id="email" name="email" placeholder="youremail@server.com" required>
+    </fieldset>
+
+    <fieldset>
+      <legend>Address</legend>
+
+      <!--street-->
+      <label for="street">Street *</label>
+      <input type="text" id="street" name="street" placeholder="Street, number, apartment" required>
+
+      <!--city-->
+      <label for="city">City *</label>
+      <input type="text" id="city" name="city" placeholder="City" required>
+
+      <!--state-->
+      <label for="state">State/Region</label>
+      <input type="text" id="state" name="state" placeholder="State">
+
+      <!--postal code-->
+      <label for="postcode">Postal Code *</label>
+      <input type="text" id="postcode" name="postcode" placeholder="0000-000"
+       pattern="\d{4}-\d{3}" title="Format: DDDD-DDD" required>
+    
+       <!-- List of Countries -->
+      <label for="loc">Country *</label>
+      <select id="loc" name="country" required>
+        <option value="">Select your country</option>
+      </select>
+      </fieldset>
+
+    <fieldset>
+      <legend>Payment Details</legend>
+      
+      <fieldset>
+        <legend>Credit Card Type</legend>
+        
+        <!--visa-->
+        <input type="radio" id="visa" name="cardtype" value="visa" required>
+        <label for="visa">Visa</label>
+        <!--mastercard-->
+        <input type="radio" id="mastercard" name="cardtype" value="mastercard">
+        <label for="mastercard">MasterCard</label>
+        <!--sas-->
+        <input type="radio" id="sas" name="cardtype" value="sas">
+        <label for="sas">SAS</label>
+      </fieldset>
+
+      <!--cardnumber-->
+      <label for="cardnumber">Card Number</label>
+      <input type="text" id="cardnumber" name="cardnumber" placeholder="Card number" pattern="\d{13,19}" maxlength="19"
+      inputmode="numeric" title="13 to 19 digits" required>
+
+      <label for="expiry">Expiry Date</label>
+      <input type="month" id="expiry" name="expiry" required>
+
+      <label for="cvv">CVV</label>
+      <input type="text" id="cvv" name="cvv" placeholder="000" pattern="\d{3}" maxlength="3"
+      inputmode="numeric" title="3 digits on the back of the card" required>
+    </fieldset>
+
+    <fieldset>
+      <legend>Terms and Conditions</legend>
+
+      <!--checkbox-->
+      <input type="checkbox" id="terms" name="terms" value="agree" required>
+      <label for="terms">I agree to the terms and conditions</label>
+      
+      <!--submitbutton-->
+      <input type="submit" value="Submit my details">
+    </fieldset>
+    
   </form>
-</div>
 </article>
-<footer>pedromoreira 2024</footer>
+</main>
+
+<footer>André Bacelo 2026</footer>
 </body>
 </html>
