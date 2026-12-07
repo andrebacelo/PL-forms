@@ -31,23 +31,44 @@
 
       <!--first name-->
       <label for="firstname">First Name *</label>
-      <input type="text" id="firstname" name="firstname" required>
+      <input type="text" id="firstname" name="firstname" placeholder="Your first name here" required>
 
       <!--last name-->
       <label for="lastname">Last Name *</label>
-      <input type="text" id="lastname" name="lastname" required>
+      <input type="text" id="lastname" name="lastname" placeholder="Your last name here" required>
 
       <!--email-->
       <label for="email">Email *</label>
-      <input type="email" id="email" name="email" required>
+      <input type="email" id="email" name="email" placeholder="youremail@server.com" required>
     </fieldset>
 
     <fieldset>
       <legend>Address</legend>
-      <!-- List of Countries -->
-      <select id="loc" name="country">
+
+      <!--street-->
+      <label for="street">Street *</label>
+      <input type="text" id="street" name="street" placeholder="Street, number, apartment" required>
+
+      <!--city-->
+      <label for="city">City *</label>
+      <input type="text" id="city" name="city" placeholder="City" required>
+
+      <!--state-->
+      <label for="state">State/Region</label>
+      <input type="text" id="state" name="state" placeholder="State">
+
+      <!--postal code-->
+      <label for="postcode">Postal Code *</label>
+      <input type="text" id="postcode" name="postcode" placeholder="0000-000"
+       pattern="\d{4}-\d{3}" title="Format: DDDD-DDD" required>
+    
+       <!-- List of Countries -->
+      <label for="loc">Country *</label>
+      <select id="loc" name="country" required>
+        <option value="">Select your country</option>
       </select>
-    </fieldset>
+
+      </fieldset>
 
     <fieldset>
       <legend>Payment Details</legend>
