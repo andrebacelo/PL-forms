@@ -39,17 +39,32 @@ form {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-/* Fieldset styling */
+/* ===== Fieldsets (groups of related fields) ===== */
 fieldset {
-    /* ... */
-    border: 1px solid #ccc;
-    position: relative;
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 1.25rem 1.25rem;
+    background-color: #ddeafc;
+    border: 1px solid #b6cdee;
+    border-radius: 8px;
 }
 
-/* Legend styling */
+form > fieldset:last-of-type {
+    margin-bottom: 0;
+}
+
+/* fieldset inside a fieldset (credit card type) */
+fieldset fieldset {
+    margin: 1rem 0 0.5rem;
+}
+
+/* ===== Legends ("pill" titles of each group) ===== */
 legend {
-     /* ... */
-    border: 1px solid green;
+    padding: 0.1rem 0.9rem;
+    font-weight: bold;
+    color: #fff;
+    background-color: #e8664f;
+    border: 1px solid #3c8d40;
+    border-radius: 999px;
 }
 
 /* Label and input styling */
