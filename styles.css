@@ -1,0 +1,196 @@
+/* ===== Basic reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== Page ===== */
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #1f2937;
+    background-color: #f3f6fb;
+    padding: 1rem;
+}
+
+header h1 {
+    max-width: 600px;
+    margin: 1rem auto 1.5rem;
+    font-size: 1.6rem;
+    text-align: center;
+}
+
+footer {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 0.85rem;
+    text-align: center;
+    color: #6b7280;
+}
+
+/* ===== Form container ===== */
+form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 1.25rem;
+    background-color: #c9ddfb;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Fieldsets (groups of related fields) ===== */
+fieldset {
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 1.25rem 1.25rem;
+    background-color: #ddeafc;
+    border: 1px solid #b6cdee;
+    border-radius: 8px;
+}
+
+form > fieldset:last-of-type {
+    margin-bottom: 0;
+}
+
+/* fieldset inside a fieldset (credit card type) */
+fieldset fieldset {
+    margin: 1rem 0 0.5rem;
+}
+
+/* ===== Legends ("pill" titles of each group) ===== */
+legend {
+    padding: 0.1rem 0.9rem;
+    font-weight: bold;
+    color: #fff;
+    background-color: #e8664f;
+    border: 1px solid #3c8d40;
+    border-radius: 999px;
+}
+
+/* ===== Labels ===== */
+label {
+    display: block;
+    margin: 0.85rem 0 0.35rem;
+    font-weight: bold;
+}
+
+/* ===== Text inputs and selects ===== */
+input[type="text"],
+input[type="email"],
+input[type="month"],
+select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font: inherit;           /* inputs don't inherit the font by default */
+    color: inherit;
+    background-color: #fff;
+    border: 1px solid #c4c9d2;
+    border-radius: 8px;
+}
+
+::placeholder {
+    color: #8a8f98;
+}
+
+/* highlight the element that has the focus */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="month"]:focus,
+select:focus {
+    outline: none;
+    border-color: #2f80ed;
+    box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.3);
+}
+
+/* ===== Radios and checkbox ===== */
+input[type="radio"],
+input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+    accent-color: #2f80ed;
+    cursor: pointer;
+}
+
+/* their labels stay on the same line as the control */
+input[type="radio"] + label,
+input[type="checkbox"] + label {
+    display: inline-block;
+    margin: 0.35rem 0;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* one radio option per line */
+input[type="radio"] + label {
+    width: calc(100% - 2rem);
+}
+
+input[type="radio"]:focus-visible,
+input[type="checkbox"]:focus-visible {
+    outline: 2px solid #2f80ed;
+    outline-offset: 2px;
+}
+
+/* ===== Submit button ===== */
+input[type="submit"] {
+    display: block;
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.8rem;
+    font: inherit;
+    font-size: 1.15rem;
+    color: #fff;
+    background-color: #2f80ed;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+input[type="submit"]:hover {
+    background-color: #1c66c9;
+}
+
+input[type="submit"]:focus-visible {
+    outline: 3px solid #1c66c9;
+    outline-offset: 2px;
+}
+
+/* ===== Valid / invalid inputs =====
+   :user-invalid / :user-valid only apply after the user has interacted
+   with the field, so the form doesn't start out all red. */
+input[type="text"]:user-invalid,
+input[type="email"]:user-invalid,
+input[type="month"]:user-invalid,
+select:user-invalid {
+    border-color: #d93025;
+    background-color: #fff6f5;
+}
+
+input[type="text"]:user-valid,
+input[type="email"]:user-valid,
+input[type="month"]:user-valid,
+select:user-valid {
+    border-color: #2e9d4f;
+}
+
+/* ===== Responsive adjustments ===== */
+@media (max-width: 600px) {
+    body {
+        padding: 0.5rem;
+    }
+
+    header h1 {
+        font-size: 1.3rem;
+    }
+
+    form {
+        padding: 0.75rem;
+    }
+
+    fieldset {
+        padding: 0.5rem 0.75rem 1rem;
+    }
+}
