@@ -102,22 +102,60 @@ select:focus {
     box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.3);
 }
 
-/* Checkbox styling */
+/* ===== Radios and checkbox ===== */
+input[type="radio"],
 input[type="checkbox"] {
-    margin-right: 1em;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+    accent-color: #2f80ed;
+    cursor: pointer;
 }
 
-/* Button styling */
-button[type="submit"],
+/* their labels stay on the same line as the control */
+input[type="radio"] + label,
+input[type="checkbox"] + label {
+    display: inline-block;
+    margin: 0.35rem 0;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* one radio option per line */
+input[type="radio"] + label {
+    width: calc(100% - 2rem);
+}
+
+input[type="radio"]:focus-visible,
+input[type="checkbox"]:focus-visible {
+    outline: 2px solid #2f80ed;
+    outline-offset: 2px;
+}
+
+/* ===== Submit button ===== */
 input[type="submit"] {
-    /* ... */
-    background-color: #007BFF;
-
+    display: block;
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.8rem;
+    font: inherit;
+    font-size: 1.15rem;
+    color: #fff;
+    background-color: #2f80ed;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
 
-button[type="submit"]:hover,
 input[type="submit"]:hover {
-    background-color: #0056b3;
+    background-color: #1c66c9;
+}
+
+input[type="submit"]:focus-visible {
+    outline: 3px solid #1c66c9;
+    outline-offset: 2px;
 }
 
 /* Responsive adjustments */
