@@ -158,14 +158,39 @@ input[type="submit"]:focus-visible {
     outline-offset: 2px;
 }
 
-/* Responsive adjustments */
+/* ===== Valid / invalid inputs =====
+   :user-invalid / :user-valid only apply after the user has interacted
+   with the field, so the form doesn't start out all red. */
+input[type="text"]:user-invalid,
+input[type="email"]:user-invalid,
+input[type="month"]:user-invalid,
+select:user-invalid {
+    border-color: #d93025;
+    background-color: #fff6f5;
+}
+
+input[type="text"]:user-valid,
+input[type="email"]:user-valid,
+input[type="month"]:user-valid,
+select:user-valid {
+    border-color: #2e9d4f;
+}
+
+/* ===== Responsive adjustments ===== */
 @media (max-width: 600px) {
-    form {
-        padding: 1em;
+    body {
+        padding: 0.5rem;
     }
 
-    button[type="submit"],
-    input[type="submit"] {
-        font-size: 1.2em;
+    header h1 {
+        font-size: 1.3rem;
+    }
+
+    form {
+        padding: 0.75rem;
+    }
+
+    fieldset {
+        padding: 0.5rem 0.75rem 1rem;
     }
 }
