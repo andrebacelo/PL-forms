@@ -67,19 +67,39 @@ legend {
     border-radius: 999px;
 }
 
-/* Label and input styling */
+/* ===== Labels ===== */
 label {
     display: block;
-    /* ... */
+    margin: 0.85rem 0 0.35rem;
+    font-weight: bold;
 }
 
+/* ===== Text inputs and selects ===== */
 input[type="text"],
 input[type="email"],
-input[type="password"],
-textarea,
-select{
-    /* ... */
-    border: 1px solid #ccc;
+input[type="month"],
+select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font: inherit;           /* inputs don't inherit the font by default */
+    color: inherit;
+    background-color: #fff;
+    border: 1px solid #c4c9d2;
+    border-radius: 8px;
+}
+
+::placeholder {
+    color: #8a8f98;
+}
+
+/* highlight the element that has the focus */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="month"]:focus,
+select:focus {
+    outline: none;
+    border-color: #2f80ed;
+    box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.3);
 }
 
 /* Checkbox styling */
