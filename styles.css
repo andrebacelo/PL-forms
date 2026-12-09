@@ -221,3 +221,20 @@ select.valid {
 fieldset.invalid {
     border-color: #d93025;
 }
+
+.form-status {
+    margin-top: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.form-status.error {
+    color: #c5221f;
+    background-color: #fde8e7;
+}
+
+.form-status.success {
+    color: #1e7a3c;
+    background-color: #e3f5e8;
+}

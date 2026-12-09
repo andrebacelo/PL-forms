@@ -176,3 +176,46 @@ for (const name of Object.keys(rules)) {
         });
     });
 }
+
+// ----- validation on submit -----
+// Turn off the browser bubbles: from now on the messages are ours.
+form.noValidate = true;
+
+form.addEventListener("submit", event => {
+    event.preventDefault(); // there is no server in this exercise: the form is never really sent
+
+    // validate every field (not only the ones the user already visited)
+    let firstInvalid = null;
+    for (const name of Object.keys(rules)) {
+        touched.add(name);
+        if (!validateField(name) && firstInvalid === null) firstInvalid = name;
+    }
+
+    if (firstInvalid !== null) {
+        showStatus("Please correct the fields marked in red.", "error");
+        const field = form.elements[firstInvalid];
+        (firstInvalid === "cardtype" ? field[0] : field).focus();
+        return;
+    }
+
+    showStatus(`Thank you, ${form.elements.firstname.value.trim()}! Your details are valid.`, "success");
+
+    // start again with an empty form
+    form.reset();
+    touched.clear();
+    form.querySelectorAll(".valid, .invalid").forEach(el => el.classList.remove("valid", "invalid"));
+    form.querySelectorAll(".error-message").forEach(span => (span.textContent = ""));
+});
+
+// Shows a message about the whole form, below the submit button.
+function showStatus(text, type) {
+    let status = document.getElementById("form-status");
+    if (!status) {
+        status = document.createElement("p");
+        status.id = "form-status";
+        status.setAttribute("role", "status"); // read by screen readers when it changes
+        form.querySelector('input[type="submit"]').after(status);
+    }
+    status.textContent = text;
+    status.className = "form-status " + type;
+}
