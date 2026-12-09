@@ -6,6 +6,7 @@
     <title>Responsive Form</title>
     <link rel="stylesheet" href="styles.css">
     <script type="text/javascript" src="loadloc.js" defer></script>
+    <script src="validation.js" defer></script>
 </head>
 <body>
 
@@ -93,7 +94,7 @@
       inputmode="numeric" title="13 to 19 digits" required>
 
       <label for="expiry">Expiry Date</label>
-      <input type="month" id="expiry" name="expiry" required>
+      <input type="month" id="expiry" name="expiry" placeholder="MM/YYYY" required>
 
       <label for="cvv">CVV</label>
       <input type="text" id="cvv" name="cvv" placeholder="000" pattern="\d{3}" maxlength="3"
