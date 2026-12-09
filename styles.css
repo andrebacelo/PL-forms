@@ -194,3 +194,30 @@ select:user-valid {
         padding: 0.5rem 0.75rem 1rem;
     }
 }
+
+/* ===== Validation messages (Part III, set by validation.js) ===== */
+.error-message {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.875rem;
+    color: #c5221f;
+}
+
+.error-message:empty {
+    display: none;
+}
+
+input.invalid,
+select.invalid {
+    border-color: #d93025;
+    background-color: #fff6f5;
+}
+
+input.valid,
+select.valid {
+    border-color: #2e9d4f;
+}
+
+fieldset.invalid {
+    border-color: #d93025;
+}

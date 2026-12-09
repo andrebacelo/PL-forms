@@ -104,3 +104,75 @@ function parseMonth(value) {
     if (month < 1 || month > 12) return null;
     return { year, month };
 }
+
+// ----- inline error messages -----
+// Returns the <span> that shows the error message of a field
+// (it is created the first time it is needed).
+function errorElement(name) {
+    let span = document.getElementById(name + "-error");
+    if (span) return span;
+
+    span = document.createElement("span");
+    span.id = name + "-error";
+    span.className = "error-message";
+    span.setAttribute("aria-live", "polite"); // screen readers read the message when it changes
+
+    const field = form.elements[name];
+    if (name === "cardtype") {
+        field[0].closest("fieldset").append(span); // at the end of the radio group
+    } else if (name === "terms") {
+        field.labels[0].after(span);               // after "I agree to the terms..."
+    } else {
+        field.after(span);                         // right below the field
+    }
+    return span;
+}
+
+// Validates one field and shows (or hides) its message.
+// Returns true when the field is valid.
+function validateField(name) {
+    const field = form.elements[name];
+    const message = rules[name](field.value.trim(), field);
+
+    const span = errorElement(name);
+    span.textContent = message;
+
+    // the radio buttons are marked as a group (their fieldset)
+    const box = name === "cardtype" ? field[0].closest("fieldset") : field;
+    box.classList.toggle("invalid", message !== "");
+    box.classList.toggle("valid", message === "");
+
+    const inputs = name === "cardtype" ? [...field] : [field];
+    inputs.forEach(input => {
+        input.setCustomValidity(message); // keeps :user-invalid / :user-valid (CSS) in sync
+        input.setAttribute("aria-invalid", message !== "");
+        input.setAttribute("aria-describedby", span.id);
+    });
+
+    return message === "";
+}
+
+// ----- live validation -----
+// A field is only checked after the user leaves it for the first time,
+// so there are no errors while the user is still typing it for the first time.
+// From then on, it is checked on every key press.
+const touched = new Set();
+
+for (const name of Object.keys(rules)) {
+    const field = form.elements[name];
+    const inputs = name === "cardtype" ? [...field] : [field];
+
+    inputs.forEach(input => {
+        input.addEventListener("blur", () => {
+            touched.add(name);
+            validateField(name);
+        });
+        input.addEventListener("input", () => {
+            if (touched.has(name)) validateField(name);
+        });
+        input.addEventListener("change", () => {
+            touched.add(name);
+            validateField(name);
+        });
+    });
+}
